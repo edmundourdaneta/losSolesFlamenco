@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Los Soles — Tablao Flamenco. Luxury Andalusian flamenco experiences for hotels, weddings and private events across Europe and the Americas." />
+  <title>Los Soles · Tablao Flamenco</title>
+
+  <!-- Type system: Cormorant Garamond (display) + Manrope (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       PRELOADER · Calm fade
+       ════════════════════════════════════════════════════════════════ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <p class="preloader__word">Los Soles</p>
+      <p class="preloader__tagline" data-i18n="preloader.tagline">Tablao Flamenco</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCROLL PROGRESS · Hairline indicator
+       ════════════════════════════════════════════════════════════════ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       NAVIGATION · Transparent sticky with hamburger on mobile
+       ════════════════════════════════════════════════════════════════ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand" aria-label="Los Soles, home">
+      <span class="nav__brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="6" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="0.8" fill="none">
+            <line x1="16" y1="1" x2="16" y2="7"/>
+            <line x1="16" y1="25" x2="16" y2="31"/>
+            <line x1="1" y1="16" x2="7" y2="16"/>
+            <line x1="25" y1="16" x2="31" y2="16"/>
+            <line x1="5.5" y1="5.5" x2="9.5" y2="9.5"/>
+            <line x1="22.5" y1="22.5" x2="26.5" y2="26.5"/>
+            <line x1="26.5" y1="5.5" x2="22.5" y2="9.5"/>
+            <line x1="9.5" y1="22.5" x2="5.5" y2="26.5"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav__brand-word">Los Soles</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about" class="nav__link" data-i18n="nav.collective">The Collective</a>
+      <a href="#services" class="nav__link" data-i18n="nav.experiences">Experiences</a>
+      <a href="#artists" class="nav__link" data-i18n="nav.artists">Artists</a>
+      <a href="#gallery" class="nav__link" data-i18n="nav.gallery">Gallery</a>
+      <a href="#testimonials" class="nav__link" data-i18n="nav.voices">Voices</a>
+      <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="nav__right">
+      <button class="lang-toggle" data-lang="en" aria-label="Switch language">
+        <span data-lang-opt="en" class="is-active">EN</span>
+        <span class="lang-toggle__sep" aria-hidden="true">/</span>
+        <span data-lang-opt="es">ES</span>
+      </button>
+      <a href="#contact" class="nav__cta">
+        <span data-i18n="nav.enquire">Enquire</span>
+        <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22m0 0L17 1m5 5l-5 5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </a>
+    </div>
+
+    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false" data-i18n-attr="nav.openMenu:aria-label">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Mobile">
+      <a href="#about" data-i18n="nav.collective">The Collective</a>
+      <a href="#services" data-i18n="nav.experiences">Experiences</a>
+      <a href="#artists" data-i18n="nav.artists">Artists</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#testimonials" data-i18n="nav.voices">Voices</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <button class="lang-toggle lang-toggle--mobile" data-lang="en" aria-label="Switch language">
+        <span data-lang-opt="en" class="is-active">English</span>
+        <span class="lang-toggle__sep" aria-hidden="true">·</span>
+        <span data-lang-opt="es">Español</span>
+      </button>
+      <p>+34 (617) 76&nbsp;27 46</p>
+      <p>contacto@lossolesflamenco.com</p>
+    </div>
+  </div>
+
+  <main id="top">
+
+  <!-- ════════════════════════════════════════════════════════════════
+       1 · HERO
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Cinematic art layer: gradients, grain, dancer silhouette -->
+    <div class="hero__art" aria-hidden="true">
+      <svg class="hero__dancer" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="dancerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#c89968" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#a04a26" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#3a1408" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="skirtGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#a04a26" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#1a0a05" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Dancer silhouette: arched arm, twisted torso, fanned skirt -->
+        <g fill="url(#dancerGrad)">
+          <!-- Head -->
+          <ellipse cx="305" cy="135" rx="30" ry="36"/>
+          <!-- Hair bun -->
+          <ellipse cx="285" cy="115" rx="12" ry="10"/>
+          <!-- Neck + torso -->
+          <path d="M 295 168 C 290 200, 285 220, 280 250 C 275 280, 282 310, 290 340 C 298 365, 300 380, 295 410 L 320 410 C 325 380, 320 360, 326 340 C 332 318, 330 290, 322 260 C 316 232, 315 200, 318 170 Z"/>
+          <!-- Right arm raised, curving overhead -->
+          <path d="M 315 175 C 340 165, 370 145, 395 110 C 415 82, 425 55, 420 38 C 414 24, 400 30, 395 50 C 390 70, 380 88, 360 110 C 340 130, 318 148, 308 165 Z"/>
+          <!-- Left arm extending out, hand poised -->
+          <path d="M 295 200 C 270 215, 240 230, 210 232 C 188 234, 175 230, 168 222 C 165 215, 175 210, 190 213 C 215 218, 248 215, 275 198 Z"/>
+          <!-- Skirt: fanned bata de cola -->
+          <path d="M 280 400 C 240 460, 200 540, 175 640 C 155 720, 145 800, 155 880 L 460 880 C 460 800, 450 720, 430 640 C 405 540, 365 460, 320 400 Z" fill="url(#skirtGrad)"/>
+          <!-- Skirt folds (lines) -->
+        </g>
+        <g fill="none" stroke="#c89968" stroke-width="0.6" opacity="0.4">
+          <path d="M 290 420 C 260 500, 230 600, 210 740"/>
+          <path d="M 305 420 C 290 510, 280 620, 275 760"/>
+          <path d="M 318 420 C 332 510, 345 620, 360 760"/>
+          <path d="M 332 420 C 360 500, 390 600, 420 740"/>
+        </g>
+        <!-- Polka-dot accents on skirt -->
+        <g fill="#1a0a05" opacity="0.55">
+          <circle cx="240" cy="540" r="3"/>
+          <circle cx="280" cy="600" r="2.5"/>
+          <circle cx="350" cy="560" r="3"/>
+          <circle cx="385" cy="640" r="2.5"/>
+          <circle cx="310" cy="680" r="3"/>
+          <circle cx="245" cy="720" r="2.5"/>
+          <circle cx="370" cy="730" r="3"/>
+        </g>
+      </svg>
+      <div class="hero__grain"></div>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow"><span class="eyebrow-line"></span><span data-i18n="hero.eyebrow">Tablao Flamenco · Andalucía</span></p>
+      <h1 class="hero__title" data-i18n-html="hero.title">
+        <span class="line"><span>An evening of</span></span>
+        <span class="line"><em>fire</em>,<span>&nbsp;woven from</span></span>
+        <span class="line"><span>the threads of</span> <em>Andalucía</em>.</span>
+      </h1>
+      <p class="hero__lead" data-i18n="hero.lead">
+        A small ensemble. The unguarded grain of a tradition lived from the inside —
+        brought, with care and quiet rigour, to your hotel, your wedding,
+        your private evening.
+      </p>
+      <div class="hero__cta">
+        <a href="#contact" class="btn btn--primary">
+          <span data-i18n="hero.cta1">Book the experience</span>
+          <svg viewBox="0 0 24 12"><path d="M0 6h22m0 0L17 1m5 5l-5 5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+        </a>
+        <a href="#video" class="btn btn--ghost">
+          <span class="btn__play" aria-hidden="true">
+            <svg viewBox="0 0 12 14"><polygon points="0,0 12,7 0,14" fill="currentColor"/></svg>
+          </span>
+          <span data-i18n="hero.cta2">Watch the film</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero side meta -->
+    <div class="hero__meta" aria-hidden="true">
+      <div class="hero__meta-block">
+        <p class="kicker" data-i18n="hero.meta2.k">Ensemble</p>
+        <p data-i18n="hero.meta2.v">Cante · Guitarra · Baile</p>
+      </div>
+      <div class="hero__meta-block">
+        <p class="kicker" data-i18n="hero.meta3.k">Format</p>
+        <p data-i18n="hero.meta3.v">60–90 min · Shaped to the room</p>
+      </div>
+    </div>
+
+    <!-- <a href="#about" class="hero__scroll" aria-label="Scroll to next section">
+      <span data-i18n="hero.scroll">Scroll</span>
+      <span class="hero__scroll-line"></span>
+    </a> -->
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       2 · ABOUT · The Collective
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="section__head">
+      <p class="kicker reveal" data-i18n="about.kicker">·  01 · The Collective</p>
+      <h2 class="section__title reveal" data-i18n-html="about.title">
+        Born of <em>duende</em>, <br/>carried with care.
+      </h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__plate reveal" data-reveal="left">
+        <div class="plate plate--portrait">
+          <div class="plate__bg"></div>
+          <svg class="plate__art" viewBox="0 0 400 540" aria-hidden="true">
+            <!-- Seated guitarist silhouette -->
+            <defs>
+              <linearGradient id="aboutGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d4a574" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#2a1208" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#aboutGrad)">
+              <!-- Head -->
+              <circle cx="180" cy="120" r="26"/>
+              <!-- Torso, hunched over guitar -->
+              <path d="M 158 142 C 130 165, 115 200, 120 250 C 122 280, 140 310, 170 320 L 230 320 C 255 305, 265 280, 260 240 C 255 200, 235 165, 210 145 Z"/>
+              <!-- Right arm strumming -->
+              <path d="M 220 200 C 250 210, 285 230, 305 260 C 315 280, 308 295, 290 290 C 265 280, 240 260, 225 240 Z"/>
+              <!-- Left arm on neck -->
+              <path d="M 160 180 C 130 200, 90 220, 55 235 C 40 240, 35 252, 50 255 C 90 250, 130 245, 175 230 Z"/>
+              <!-- Legs -->
+              <path d="M 145 320 C 140 360, 145 400, 165 440 L 200 445 C 205 410, 200 370, 195 330 Z"/>
+              <path d="M 210 320 C 220 360, 235 400, 240 440 L 275 445 C 270 400, 255 360, 245 325 Z"/>
+              <!-- Stool -->
+              <rect x="135" y="445" width="155" height="10" rx="2"/>
+              <rect x="145" y="455" width="6" height="40"/>
+              <rect x="275" y="455" width="6" height="40"/>
+            </g>
+            <!-- Guitar -->
+            <g fill="#c89968" opacity="0.95">
+              <ellipse cx="155" cy="290" rx="55" ry="45"/>
+              <ellipse cx="155" cy="290" rx="14" ry="12" fill="#1a0a05"/>
+              <rect x="50" y="245" width="85" height="14" rx="3" transform="rotate(-12 92 252)"/>
+              <rect x="32" y="232" width="22" height="22" rx="2" transform="rotate(-12 43 243)"/>
+            </g>
+            <!-- Guitar strings -->
+            <g stroke="#f5ecd9" stroke-width="0.3" opacity="0.5">
+              <line x1="35" y1="240" x2="200" y2="278" transform="rotate(-2 117 259)"/>
+              <line x1="35" y1="244" x2="200" y2="282" transform="rotate(-2 117 263)"/>
+              <line x1="35" y1="248" x2="200" y2="286" transform="rotate(-2 117 267)"/>
+            </g>
+          </svg>
+          <p class="plate__caption" data-i18n-html="about.plate.cap">Plate I &nbsp;·&nbsp; <em>El toque</em></p>
+        </div>
+      </div>
+
+      <div class="about__body reveal" data-reveal="right">
+        <p class="about__lede" data-i18n="about.lede">
+          Los&nbsp;Soles is a small collective of flamenco artists from Sevilla,
+          Jerez and Cádiz — gathered to perform with the quiet of a chamber group
+          and the truth of a peña at midnight.
+        </p>
+        <p class="about__para" data-i18n-html="about.p1">
+          The work began at home, in late-night sessions, and now travels by invitation —
+          to hotels, private estates and cultural evenings. Every performance is shaped
+          for the room: the repertoire, the staging, the light, the length. The centre
+          never moves.
+        </p>
+        <p class="about__para" data-i18n-html="about.p2">
+          We do not perform <em>flamenco for tourists</em>. We bring the form home to itself —
+          and invite your guests to witness it.
+        </p>
+
+        <div class="about__facts">
+          <div class="fact">
+            <p class="fact__lab" data-i18n="about.fact1.k">Ensemble</p>
+            <p class="fact__val" data-i18n-html="about.fact1.v">Cante · Guitarra · <em>Baile</em></p>
+          </div>
+          <div class="fact">
+            <p class="fact__lab" data-i18n="about.fact2.k">Programme</p>
+            <p class="fact__val" data-i18n="about.fact2.v">60–90 minutes</p>
+          </div>
+          <div class="fact">
+            <p class="fact__lab" data-i18n="about.fact3.k">Spoken in</p>
+            <p class="fact__val" data-i18n="about.fact3.v">Español · English</p>
+          </div>
+        </div>
+
+        <div class="about__sign">
+          <svg viewBox="0 0 220 60" aria-hidden="true">
+            <path d="M 10 40 C 25 10, 45 50, 60 25 C 75 5, 100 50, 120 30 C 140 12, 165 48, 185 28 C 200 15, 210 30, 215 38"
+                  fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+          </svg>
+          <p data-i18n="about.sign">Sole · Artistic Direction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       3 · SERVICES · Experiences
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="services" id="services">
+    <div class="section__head section__head--center">
+      <p class="kicker reveal" data-i18n="svc.kicker">·  02 · Experiences</p>
+      <h2 class="section__title reveal" data-i18n-html="svc.title">
+        Seven occasions, <em>one craft</em>.
+      </h2>
+      <p class="section__lead reveal" data-i18n="svc.lead">
+        Each production is shaped around the room, the hour and the audience —
+        from an intimate cocktail prelude to a full evening programme.
+      </p>
+    </div>
+
+    <div class="services__grid">
+      <!-- Card template: number / icon / title / blurb / hover detail -->
+      <article class="svc-card reveal" data-reveal="up">
+        <p class="svc-card__num">I</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- arch -->
+            <path d="M 8 52 L 8 28 A 22 22 0 0 1 52 28 L 52 52" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <path d="M 14 52 L 14 30 A 16 16 0 0 1 46 30 L 46 52" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.5"/>
+            <line x1="6" y1="52" x2="54" y2="52" stroke="currentColor" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.1.title">Hotel Performances</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.1.blurb">Residencies and one-night soirées for five-star houses, lobby concerts, and rooftop nocturnos.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.1.detail">From discreet trio at golden hour to full <em>cuadro</em> after dinner.</p>
+      </article>
+
+      <article class="svc-card reveal" data-reveal="up">
+        <p class="svc-card__num">II</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- fan -->
+            <g fill="none" stroke="currentColor" stroke-width="0.8">
+              <path d="M 30 50 L 8 22"/><path d="M 30 50 L 18 18"/>
+              <path d="M 30 50 L 30 14"/><path d="M 30 50 L 42 18"/>
+              <path d="M 30 50 L 52 22"/>
+              <path d="M 8 22 Q 30 8 52 22" />
+              <circle cx="30" cy="50" r="2" fill="currentColor"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.2.title">Corporate Events</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.2.blurb">Galas, conferences and brand activations that need an arrival moment of genuine art.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.2.detail">Scaled from 20-minute opener to a 90-minute headline.</p>
+      </article>
+
+      <article class="svc-card reveal" data-reveal="up">
+        <p class="svc-card__num">III</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- rose -->
+            <g fill="none" stroke="currentColor" stroke-width="0.8">
+              <path d="M 30 18 C 24 18 22 24 26 28 C 22 28 22 34 26 36 C 22 38 24 44 30 42 C 36 44 38 38 34 36 C 38 34 38 28 34 28 C 38 24 36 18 30 18 Z"/>
+              <path d="M 30 42 L 30 54"/>
+              <path d="M 30 48 C 24 46 22 50 24 52"/>
+              <path d="M 30 50 C 36 48 38 52 36 54"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.3.title">Weddings</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.3.blurb">From a guitar serenade at the ceremony to a fierce sevillanas finale beneath the stars.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.3.detail">Choreographed to the couple — entrance, first dance, encore.</p>
+      </article>
+
+      <article class="svc-card svc-card--feature reveal" data-reveal="up">
+        <p class="svc-card__num">IV</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- sun -->
+            <circle cx="30" cy="30" r="9" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="0.8" fill="none">
+              <line x1="30" y1="6" x2="30" y2="14"/><line x1="30" y1="46" x2="30" y2="54"/>
+              <line x1="6" y1="30" x2="14" y2="30"/><line x1="46" y1="30" x2="54" y2="30"/>
+              <line x1="12" y1="12" x2="18" y2="18"/><line x1="42" y1="42" x2="48" y2="48"/>
+              <line x1="48" y1="12" x2="42" y2="18"/><line x1="18" y1="42" x2="12" y2="48"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.4.title">Private Luxury Events</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.4.blurb">Yachts, villas, country estates — intimate audiences who expect the unrepeatable.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.4.detail">NDA-bound. Logistics handled by a dedicated production lead.</p>
+      </article>
+
+      <article class="svc-card reveal" data-reveal="up">
+        <p class="svc-card__num">V</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- guitar -->
+            <g fill="none" stroke="currentColor" stroke-width="0.8">
+              <ellipse cx="22" cy="40" rx="14" ry="11"/>
+              <circle cx="22" cy="40" r="3.5" fill="currentColor"/>
+              <rect x="32" y="20" width="22" height="4" transform="rotate(35 43 22)"/>
+              <rect x="49" y="9" width="7" height="7" transform="rotate(35 52.5 12.5)"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.5.title">Flamenco Shows</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.5.blurb">Traditional <em>tablao</em> programmes — soleá, alegrías, bulería — staged for theatres and venues.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.5.detail">Stage, sound and light specs delivered turnkey on request.</p>
+      </article>
+
+      <article class="svc-card reveal" data-reveal="up">
+        <p class="svc-card__num">VI</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- olive branch -->
+            <g fill="none" stroke="currentColor" stroke-width="0.8">
+              <path d="M 10 54 C 18 42 30 30 50 14"/>
+              <ellipse cx="18" cy="42" rx="4" ry="2" transform="rotate(-40 18 42)"/>
+              <ellipse cx="26" cy="34" rx="4" ry="2" transform="rotate(-40 26 34)"/>
+              <ellipse cx="34" cy="26" rx="4" ry="2" transform="rotate(-40 34 26)"/>
+              <ellipse cx="42" cy="18" rx="4" ry="2" transform="rotate(-40 42 18)"/>
+              <ellipse cx="24" cy="44" rx="4" ry="2" transform="rotate(40 24 44)"/>
+              <ellipse cx="32" cy="36" rx="4" ry="2" transform="rotate(40 32 36)"/>
+              <ellipse cx="40" cy="28" rx="4" ry="2" transform="rotate(40 40 28)"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.6.title">Cultural Experiences</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.6.blurb">Lecture-performances and masterclasses for museums, embassies and cultural institutions.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.6.detail">Bilingual presentation (ES / EN / FR on request).</p>
+      </article>
+
+      <article class="svc-card reveal" data-reveal="up">
+        <p class="svc-card__num">VII</p>
+        <div class="svc-card__icon">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><!-- map pin / route -->
+            <g fill="none" stroke="currentColor" stroke-width="0.8">
+              <path d="M 12 14 Q 18 18 14 26 Q 10 34 20 38 Q 30 42 26 48"/>
+              <circle cx="12" cy="14" r="2.5"/>
+              <circle cx="20" cy="38" r="2.5"/>
+              <circle cx="26" cy="48" r="2.5"/>
+              <circle cx="44" cy="22" r="2.5"/>
+              <circle cx="50" cy="40" r="2.5"/>
+              <path d="M 26 48 Q 38 46 44 22 Q 52 14 50 40" stroke-dasharray="2 2"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="svc-card__title" data-i18n="svc.7.title">Touring Productions</h3>
+        <p class="svc-card__blurb" data-i18n-html="svc.7.blurb">Multi-city festival runs, with full technical rider, advance team and travel coordination.</p>
+        <p class="svc-card__detail" data-i18n-html="svc.7.detail">Per-diem, accommodation, ground & air managed end-to-end.</p>
+      </article>
+
+      <!-- Closing tile: enquire -->
+      <a href="#contact" class="svc-card svc-card--close reveal" data-reveal="up">
+        <p class="svc-card__num">·</p>
+        <h3 class="svc-card__title" data-i18n-html="svc.close.title">Tell us what<br/>you're imagining.</h3>
+        <p class="svc-card__blurb" data-i18n="svc.close.blurb">If your occasion doesn't fit a card on this page, write — we design new ones for every season.</p>
+        <span class="svc-card__arrow">
+          <svg viewBox="0 0 28 12"><path d="M0 6h25m0 0L20 1m5 5l-5 5" stroke="currentColor" stroke-width="0.8" fill="none"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       4 · WHY US · Experience pillars (alternating rows)
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="why" id="why">
+    <div class="section__head">
+      <p class="kicker reveal" data-i18n="why.kicker">·  03 · Why Los Soles</p>
+      <h2 class="section__title reveal" data-i18n-html="why.title">
+        Built for rooms that <br/>do not <em>improvise</em>.
+      </h2>
+    </div>
+
+    <ul class="why__list">
+      <li class="why__row reveal">
+        <span class="why__num">01</span>
+        <div class="why__title" data-i18n="why.1.t">Trained musicians</div>
+        <div class="why__body" data-i18n-html="why.1.b">Conservatory studied and <em>peña</em> raised. Each artist is at home in the old repertoire of Jerez and Cádiz, and at ease with the technical brief of a careful production team.</div>
+      </li>
+      <li class="why__row reveal">
+        <span class="why__num">02</span>
+        <div class="why__title" data-i18n="why.2.t">Quiet rigour</div>
+        <div class="why__body" data-i18n-html="why.2.b">We travel light. Our own riders, our own discipline. The work is rehearsed; the stage feels unrehearsed.</div>
+      </li>
+      <li class="why__row reveal">
+        <span class="why__num">03</span>
+        <div class="why__title" data-i18n="why.3.t">Tailored productions</div>
+        <div class="why__body" data-i18n-html="why.3.b">Programme, length, language, lighting, costume palette — chosen together, slowly, before we name a fee. Your evening becomes something only your guests have seen.</div>
+      </li>
+      <li class="why__row reveal">
+        <span class="why__num">04</span>
+        <div class="why__title" data-i18n="why.4.t">Andalusian root</div>
+        <div class="why__body" data-i18n-html="why.4.b">Soleá, seguiriya, bulería, tangos, alegrías. We play the canon as it is sung at home — not the simplified version made for export.</div>
+      </li>
+      <li class="why__row reveal">
+        <span class="why__num">05</span>
+        <div class="why__title" data-i18n="why.5.t">Adaptable staging</div>
+        <div class="why__body" data-i18n-html="why.5.b">A garden, a courtyard, a salon, a small theatre. Stage built, sound mixed, monitors set — by our team or yours, however you prefer to work.</div>
+      </li>
+      <li class="why__row reveal">
+        <span class="why__num">06</span>
+        <div class="why__title" data-i18n="why.6.t">Hospitality-grade discretion</div>
+        <div class="why__body" data-i18n-html="why.6.b">Quiet load-in, NDAs as standard, no logos on our cases. Your guests notice the performance, not the production.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       5 · ARTISTS · The Roster
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="artists" id="artists">
+    <div class="section__head">
+      <p class="kicker reveal" data-i18n="art.kicker">·  04 · The Ensemble</p>
+      <h2 class="section__title reveal" data-i18n-html="art.title">
+        Three voices, <em>one breath</em>.
+      </h2>
+      <p class="section__lead reveal" data-i18n="art.lead">
+        A core ensemble, occasionally joined on tour by invited guest artists.
+      </p>
+    </div>
+
+    <div class="artists__grid artists__grid--three">
+      <article class="artist reveal">
+        <div class="artist__plate">
+          <div class="artist__bg" style="--c1:#2a140e; --c2:#6a2c1e;"></div>
+          <span class="artist__mono">SR</span>
+          <div class="artist__overlay">
+            <p class="artist__role" data-i18n="art.1.role">Cantaor</p>
+            <p class="artist__bio" data-i18n="art.1.bio">A voice from Jerez de la Frontera, raised inside the cante of his family's peña.</p>
+          </div>
+        </div>
+        <div class="artist__caption">
+          <p class="artist__name">Manuel&nbsp;de&nbsp;la&nbsp;Curra</p>
+          <p class="artist__sub" data-i18n-html="art.1.sub">Cantaor · <em>El cante</em></p>
+        </div>
+      </article>
+
+      <article class="artist reveal">
+        <div class="artist__plate">
+          <div class="artist__bg" style="--c1:#1f1208; --c2:#8a4a2a;"></div>
+          <span class="artist__mono">M&nbsp;C</span>
+          <div class="artist__overlay">
+            <p class="artist__role" data-i18n="art.2.role">Guitarra</p>
+            <p class="artist__bio" data-i18n="art.2.bio">From Cádiz. He composes most of the company's repertoire.</p>
+          </div>
+        </div>
+        <div class="artist__caption">
+          <p class="artist__name">Pablo&nbsp;Heredia</p>
+          <p class="artist__sub" data-i18n-html="art.2.sub">Guitarra · <em>El toque</em></p>
+        </div>
+      </article>
+
+      <article class="artist reveal">
+        <div class="artist__plate">
+          <div class="artist__bg" style="--c1:#22100a; --c2:#9a3e26;"></div>
+          <span class="artist__mono">PA</span>
+          <div class="artist__overlay">
+            <p class="artist__role" data-i18n="art.4.role">Bailaor</p>
+            <p class="artist__bio" data-i18n="art.4.bio">Rooted in soleá and seguiriya. He speaks with his hands; the floor answers with his feet.</p>
+          </div>
+        </div>
+        <div class="artist__caption">
+          <p class="artist__name">Paco&nbsp;de&nbsp;Andrea</p>
+          <p class="artist__sub" data-i18n-html="art.4.sub">Bailaor · <em>El baile</em></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       6 · GALLERY · Masonry + Lightbox
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="gallery" id="gallery">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="kicker reveal" data-i18n="gal.kicker">·  05 · Stills</p>
+        <h2 class="section__title reveal" data-i18n-html="gal.title">Fragments of <em>the night</em>.</h2>
+      </div>
+      <p class="section__lead reveal section__lead--right" data-i18n="gal.lead">
+        Quiet moments, gathered from recent engagements.
+      </p>
+    </div>
+
+    <div class="gallery__grid" id="galleryGrid">
+      <figure class="g-tile g-tile--tall reveal" data-art="dancer-spin" data-caption="Bulerías" data-i18n-attr="gal.cap.bul:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n="gal.bul">Bulerías</span><span data-i18n="gal.l.and">Andalucía</span></figcaption>
+      </figure>
+      <figure class="g-tile g-tile--wide reveal" data-art="hands-clapping" data-caption="Palmas" data-i18n-attr="gal.cap.pal:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n="gal.pal">Palmas</span><span data-i18n="gal.l.estate">Private estate</span></figcaption>
+      </figure>
+      <figure class="g-tile reveal" data-art="guitar-still" data-caption="El toque" data-i18n-attr="gal.cap.toq:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n-html="gal.toq">El&nbsp;toque</span><span data-i18n="gal.l.salon">Salon</span></figcaption>
+      </figure>
+      <figure class="g-tile g-tile--tall reveal" data-art="dancer-back" data-caption="Soleá" data-i18n-attr="gal.cap.sol:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n="gal.sol">Soleá</span><span data-i18n="gal.l.sev">Sevilla</span></figcaption>
+      </figure>
+      <figure class="g-tile reveal" data-art="cajon" data-caption="El compás" data-i18n-attr="gal.cap.com:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n-html="gal.com">El&nbsp;compás</span><span data-i18n="gal.l.tablao">Tablao</span></figcaption>
+      </figure>
+      <figure class="g-tile g-tile--wide reveal" data-art="arch" data-caption="Concierto" data-i18n-attr="gal.cap.conc:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n="gal.conc">Concierto</span><span data-i18n="gal.l.courty">Courtyard</span></figcaption>
+      </figure>
+      <figure class="g-tile reveal" data-art="cantaor" data-caption="El cante" data-i18n-attr="gal.cap.can:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n-html="gal.can">El&nbsp;cante</span><span data-i18n="gal.l.jer">Jerez</span></figcaption>
+      </figure>
+      <figure class="g-tile g-tile--tall reveal" data-art="dancer-spin" data-caption="Alegrías" data-i18n-attr="gal.cap.ale:data-caption">
+        <div class="g-tile__inner"></div>
+        <figcaption><span data-i18n="gal.ale">Alegrías</span><span data-i18n="gal.l.wedding">Wedding</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><path d="M16 4L4 12l12 8" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><path d="M8 4l12 8L8 20" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+    </button>
+    <div class="lightbox__stage" id="lightboxStage"></div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+    <p class="lightbox__count" id="lightboxCount"></p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       7 · VIDEO · Cinematic showcase
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="video" id="video">
+    <div class="video__head">
+      <p class="kicker reveal" data-i18n="vid.kicker">·  06 · The Film</p>
+      <h2 class="section__title reveal" data-i18n-html="vid.title">
+        A few minutes <br/>of <em>Los Soles</em>.
+      </h2>
+    </div>
+
+    <div class="video__stage reveal">
+      <div class="video__poster">
+        <svg class="video__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="vidGlow" cx="50%" cy="58%" r="55%">
+              <stop offset="0%" stop-color="#d4a574" stop-opacity="0.55"/>
+              <stop offset="45%" stop-color="#a04a26" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#0e0a08" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="vidFig" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#1a0a05" stop-opacity="0.0"/>
+              <stop offset="40%" stop-color="#0e0604" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0.98"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="#0e0a08"/>
+          <rect width="1600" height="900" fill="url(#vidGlow)"/>
+          <!-- Backlit dancer (mirror of hero, larger) -->
+          <g fill="url(#vidFig)">
+            <ellipse cx="820" cy="240" rx="58" ry="72"/>
+            <path d="M 800 308 C 786 360, 776 410, 770 470 C 766 520, 778 570, 790 620 L 856 620 C 866 570, 870 520, 866 470 C 860 410, 852 360, 838 308 Z"/>
+            <path d="M 838 320 C 880 290, 940 240, 990 160 C 1030 100, 1050 60, 1040 36 C 1030 20, 1010 32, 1000 60 C 988 92, 970 130, 940 168 C 906 210, 870 248, 850 280 Z"/>
+            <path d="M 808 360 C 760 380, 700 408, 640 420 C 600 426, 580 420, 575 410 C 572 400, 588 392, 614 396 C 660 402, 720 392, 770 372 Z"/>
+            <path d="M 770 620 C 720 720, 650 820, 600 900 L 1056 900 C 1010 820, 940 720, 890 620 Z"/>
+          </g>
+          <!-- Ground glow -->
+          <ellipse cx="820" cy="900" rx="700" ry="80" fill="#c89968" opacity="0.18"/>
+        </svg>
+        <div class="video__grain"></div>
+        <button class="video__play" id="videoPlay" aria-label="Play film">
+          <span class="video__play-icon">
+            <svg viewBox="0 0 24 28"><polygon points="3,2 22,14 3,26" fill="currentColor"/></svg>
+          </span>
+        </button>
+        <div class="video__meta">
+          <p class="video__title" data-i18n-html="vid.t1"><em>Los Soles</em> · A short film</p>
+          <p class="video__sub" data-i18n="vid.t2">In edit · Filmed across Andalucía</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       8 · TESTIMONIALS · Carousel
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="testi" id="testimonials">
+    <div class="section__head section__head--center">
+      <p class="kicker reveal" data-i18n="testi.kicker">·  07 · Voices</p>
+      <h2 class="section__title reveal" data-i18n-html="testi.title">
+        What stays in the room, <br/>after the <em>last note</em>.
+      </h2>
+    </div>
+
+    <div class="testi__stage reveal">
+      <button class="testi__nav testi__nav--prev" id="testiPrev" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24"><path d="M16 4L4 12l12 8" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </button>
+
+      <div class="testi__track" id="testiTrack">
+        <article class="testi__card is-active">
+          <p class="testi__mark">"</p>
+          <blockquote class="testi__quote" data-i18n="testi.1.q">
+            They arrived early, rehearsed in near silence, and played for an hour.
+            When the music ended, no one moved for a long time. That stillness was
+            the gift.
+          </blockquote>
+          <p class="testi__author" data-i18n="testi.1.a">A host</p>
+          <p class="testi__role" data-i18n="testi.1.r">Private evening · Andalucía</p>
+        </article>
+        <article class="testi__card">
+          <p class="testi__mark">"</p>
+          <blockquote class="testi__quote" data-i18n="testi.2.q">
+            We had asked for music for the cocktail hour. We received an evening.
+            The next morning, the guests still spoke of nothing else.
+          </blockquote>
+          <p class="testi__author" data-i18n="testi.2.a">A couple</p>
+          <p class="testi__role" data-i18n="testi.2.r">Wedding · Mediterranean coast</p>
+        </article>
+        <article class="testi__card">
+          <p class="testi__mark">"</p>
+          <blockquote class="testi__quote" data-i18n="testi.3.q">
+            They understood the room before the room understood them.
+            The performance felt as though it had always belonged there.
+          </blockquote>
+          <p class="testi__author" data-i18n="testi.3.a">A hotel director</p>
+          <p class="testi__role" data-i18n="testi.3.r">Boutique hotel · Europe</p>
+        </article>
+        <article class="testi__card">
+          <p class="testi__mark">"</p>
+          <blockquote class="testi__quote" data-i18n="testi.4.q">
+            Quiet behind the curtain. Fire in front of it.
+            We have invited them back already.
+          </blockquote>
+          <p class="testi__author" data-i18n="testi.4.a">A cultural programmer</p>
+          <p class="testi__role" data-i18n="testi.4.r">Cultural evening · Asia</p>
+        </article>
+      </div>
+
+      <button class="testi__nav testi__nav--next" id="testiNext" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24"><path d="M8 4l12 8L8 20" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </button>
+    </div>
+
+    <div class="testi__dots" id="testiDots" role="tablist" aria-label="Testimonials">
+      <button class="testi__dot is-active" data-index="0" aria-label="Testimonial 1"></button>
+      <button class="testi__dot" data-index="1" aria-label="Testimonial 2"></button>
+      <button class="testi__dot" data-index="2" aria-label="Testimonial 3"></button>
+      <button class="testi__dot" data-index="3" aria-label="Testimonial 4"></button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       9 · DESIGNED FOR · Categorical positioning
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="designed" id="clients">
+    <div class="section__head section__head--center">
+      <p class="kicker reveal" data-i18n="designed.kicker">·  08 · Designed for</p>
+      <h2 class="section__title reveal" data-i18n-html="designed.title">
+        Rooms that <em>hold</em> their silence.
+      </h2>
+    </div>
+
+    <ul class="designed__list">
+      <li class="designed__item reveal" data-i18n="designed.1">Luxury hotels</li>
+      <li class="designed__item reveal" data-i18n="designed.2">Historic venues</li>
+      <li class="designed__item reveal" data-i18n="designed.3">Destination weddings</li>
+      <li class="designed__item reveal" data-i18n="designed.4">Rooftop gatherings</li>
+      <li class="designed__item reveal" data-i18n="designed.5">Private estates</li>
+      <li class="designed__item reveal" data-i18n="designed.6">Cultural evenings</li>
+      <li class="designed__item reveal" data-i18n="designed.7">Boutique hospitality</li>
+    </ul>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       10 · CONTACT · Booking enquiry
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <div class="contact__left">
+        <p class="kicker reveal" data-i18n="contact.kicker">·  09 · Begin the conversation</p>
+        <h2 class="section__title reveal" data-i18n-html="contact.title">
+          Tell us your <br/>occasion.
+        </h2>
+        <p class="contact__lead reveal" data-i18n="contact.lead">
+          A reply, in person, within one working day. For dates inside three weeks,
+          message us on WhatsApp — we will move faster.
+        </p>
+
+        <!-- Bilingual whisper quote, drawn from the official Los Soles documentation -->
+        <figure class="contact__quote reveal">
+          <svg class="contact__quote-rule" viewBox="0 0 200 8" aria-hidden="true">
+            <line x1="0" y1="4" x2="86" y2="4" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="4" r="2" fill="currentColor"/>
+            <line x1="114" y1="4" x2="200" y2="4" stroke="currentColor" stroke-width="0.5"/>
+          </svg>
+          <blockquote data-i18n="contact.quote">“An unforgettable evening of music and dance — the quiet spirit of Andalucía, brought to your room.”</blockquote>
+          <figcaption>Los Soles · Tablao Flamenco</figcaption>
+        </figure>
+
+        <div class="contact__channels reveal">
+          <a class="channel" href="https://wa.me/34617762746" target="_blank" rel="noopener">
+            <span class="channel__icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 4C9 4 3 10 3 17c0 3 1 5 2 7l-2 6 6-2c2 1 4 2 7 2 7 0 13-6 13-13S23 4 16 4z"
+                      fill="none" stroke="currentColor" stroke-width="1"/>
+                <path d="M11 12c0-1 1-2 2-2h1l1 3-1 1c0 2 2 4 4 4l1-1 3 1v1c0 1-1 2-2 2-5 0-9-4-9-9z"
+                      fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <p class="channel__lab" data-i18n="contact.ch.wa">WhatsApp</p>
+              <p class="channel__val">+34 (617) 76&nbsp;27 46</p>
+            </div>
+          </a>
+          <a class="channel" href="mailto:contacto@lossolesflamenco.com">
+            <span class="channel__icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="4" y="8" width="24" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1"/>
+                <path d="M4 9l12 10L28 9" fill="none" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </span>
+            <div>
+              <p class="channel__lab" data-i18n="contact.ch.mail">Email</p>
+              <p class="channel__val">contacto@lossolesflamenco.com</p>
+            </div>
+          </a>
+          <a class="channel" href="https://instagram.com/" target="_blank" rel="noopener">
+            <span class="channel__icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="23" cy="9" r="1.4" fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <p class="channel__lab" data-i18n="contact.ch.ig">Instagram</p>
+              <p class="channel__val">@lossoles.flamenco</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact__form reveal" id="contactForm" novalidate>
+        <div class="field field--half">
+          <input id="f-name" name="name" type="text" required autocomplete="name" placeholder=" " />
+          <label for="f-name" data-i18n="form.name">Name</label>
+          <span class="field__line"></span>
+        </div>
+        <div class="field field--half">
+          <input id="f-email" name="email" type="email" required autocomplete="email" placeholder=" " />
+          <label for="f-email" data-i18n="form.email">Email</label>
+          <span class="field__line"></span>
+        </div>
+
+        <div class="field field--half">
+          <select id="f-type" name="type" required>
+            <option value="" disabled selected hidden data-i18n="form.type.ph">Select</option>
+            <option data-i18n="form.type.1">Hotel performance</option>
+            <option data-i18n="form.type.2">Corporate event</option>
+            <option data-i18n="form.type.3">Wedding</option>
+            <option data-i18n="form.type.4">Private luxury event</option>
+            <option data-i18n="form.type.5">Flamenco show / theatre</option>
+            <option data-i18n="form.type.6">Cultural / institutional</option>
+            <option data-i18n="form.type.7">Touring production</option>
+          </select>
+          <label for="f-type" data-i18n="form.type">Event type</label>
+          <span class="field__line"></span>
+        </div>
+        <div class="field field--half">
+          <input id="f-location" name="location" type="text" placeholder=" " />
+          <label for="f-location" data-i18n="form.location">Location</label>
+          <span class="field__line"></span>
+        </div>
+
+        <div class="field field--third">
+          <input id="f-date" name="date" type="date" />
+          <label for="f-date" data-i18n="form.date">Date</label>
+          <span class="field__line"></span>
+        </div>
+        <div class="field field--third field--spin">
+          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" placeholder=" " />
+          <label for="f-guests" data-i18n="form.guests">Guests</label>
+          <span class="field__spin" aria-hidden="true">
+            <button type="button" class="field__spin-btn field__spin-btn--up" tabindex="-1" aria-label="Increase">
+              <svg viewBox="0 0 12 8"><path d="M1 7l5-5 5 5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+            </button>
+            <button type="button" class="field__spin-btn field__spin-btn--down" tabindex="-1" aria-label="Decrease">
+              <svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+            </button>
+          </span>
+          <span class="field__line"></span>
+        </div>
+        <div class="field field--third">
+          <select id="f-budget" name="budget">
+            <option value="" disabled selected hidden data-i18n="form.budget.ph">Range</option>
+            <option>EUR&nbsp;1,800 – 5,000</option>
+            <option>EUR&nbsp;5,000 – 12,000</option>
+            <option>EUR&nbsp;12,000 – 30,000</option>
+            <option>EUR&nbsp;30,000+</option>
+            <option data-i18n="form.budget.5">Prefer to discuss</option>
+          </select>
+          <label for="f-budget" data-i18n="form.budget">Budget</label>
+          <span class="field__line"></span>
+        </div>
+
+        <div class="field field--full">
+          <textarea id="f-msg" name="message" rows="4" placeholder=" "></textarea>
+          <label for="f-msg" data-i18n="form.msg">Tell us about the evening</label>
+          <span class="field__line"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">
+          <span data-i18n="form.send">Send enquiry</span>
+          <svg viewBox="0 0 24 12"><path d="M0 6h22m0 0L17 1m5 5l-5 5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+        </button>
+
+        <p class="form__note" id="formNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════════ -->
+  <footer class="foot">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <span class="nav__brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="6" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="0.8" fill="none">
+              <line x1="16" y1="1" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="31"/>
+              <line x1="1" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="31" y2="16"/>
+              <line x1="5.5" y1="5.5" x2="9.5" y2="9.5"/><line x1="22.5" y1="22.5" x2="26.5" y2="26.5"/>
+              <line x1="26.5" y1="5.5" x2="22.5" y2="9.5"/><line x1="9.5" y1="22.5" x2="5.5" y2="26.5"/>
+            </g>
+          </svg>
+        </span>
+        <p class="foot__statement" data-i18n-html="foot.statement"><em>Llevamos el sol con nosotros.</em><br/>We carry the sun with us.</p>
+      </div>
+
+      <nav class="foot__nav" aria-label="Footer">
+        <div>
+          <p class="foot__h" data-i18n="foot.h.nav">Navigate</p>
+          <a href="#about" data-i18n="foot.nav.about">The Collective</a>
+          <a href="#services" data-i18n="foot.nav.svc">Experiences</a>
+          <a href="#artists" data-i18n="foot.nav.art">Artists</a>
+          <a href="#gallery" data-i18n="foot.nav.gal">Gallery</a>
+        </div>
+        <div>
+          <p class="foot__h" data-i18n="foot.h.reach">Reach us</p>
+          <a href="mailto:contacto@lossolesflamenco.com">contacto@lossolesflamenco.com</a>
+          <a href="tel:+34617762746">+34 (617) 76&nbsp;27 46</a>
+          <a href="https://wa.me/34617762746" data-i18n="foot.nav.wa">WhatsApp</a>
+        </div>
+        <div>
+          <p class="foot__h" data-i18n="foot.h.follow">Follow</p>
+          <a href="#" data-i18n="foot.nav.ig">Instagram</a>
+          <a href="#" data-i18n="foot.nav.vimeo">Vimeo</a>
+          <a href="#" data-i18n="foot.nav.press">Press kit</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot__bot">
+      <p>© <span id="year">2026</span> &nbsp;Los Soles · Tablao Flamenco.</p>
+      <p data-i18n="foot.bot.where">Sevilla &nbsp;·&nbsp; Touring by invitation.</p>
+      <p class="foot__credit" data-i18n="foot.bot.credit">Site designed in-house.</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
